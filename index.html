@@ -126,6 +126,15 @@ hr { border: 0; border-block-start: 1px solid var(--line); margin-block: 16px; }
   font-weight: 500;
   letter-spacing: -.01em;
 }
+.developer-credit {
+  margin-inline-start: auto;
+  color: var(--navy);
+  font-size: .85rem;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: end;
+  word-break: keep-all;
+}
 .button-primary, .button-secondary, .icon-button, .send-button {
   justify-content: center;
   gap: 8px;
@@ -628,6 +637,7 @@ button.reference-card:hover, a.reference-card:hover { border-color: #aac9eb; bac
   .brand-mark svg { width: 20px; height: 20px; }
   .brand-text { font-size: .95rem; }
   .brand-text small, .brand-text > span { font-size: .72rem; }
+  .developer-credit { font-size: .74rem; }
   .workspace { position: relative; grid-template-columns: minmax(0, 1fr); }
   .sidebar {
     position: absolute;
@@ -757,8 +767,9 @@ button.reference-card:hover, a.reference-card:hover { border-color: #aac9eb; bac
       <div class="brand">
         <button id="nav-toggle" class="icon-button mobile-only" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sidebar"><svg class="icon"><use href="#i-menu"/></svg></button>
         <div class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-pine"/></svg></div>
-        <div class="brand-text"><strong>홍성군청</strong><span>산림녹지과 업무 협업</span></div>
+        <div class="brand-text"><strong>홍성군청</strong><span>산림녹지과 업무 지원</span></div>
       </div>
+      <span class="developer-credit">홍성군청 AI데이터팀 개발</span>
     </header>
 
     <div class="workspace">
