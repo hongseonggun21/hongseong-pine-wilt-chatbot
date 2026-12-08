@@ -195,15 +195,6 @@ hr { border: 0; border-block-start: 1px solid var(--line); margin-block: 16px; }
 .side-heading strong { color: #fff; font-size: 1.08rem; letter-spacing: -.035em; }
 .side-heading span { margin-top: 3px; color: #c0d5ef; font-weight: 500; }
 .side-caption { padding: 0 9px 4px; color: #adcaec; font-size: .75rem; font-weight: 700; }
-.item-count {
-  margin-inline-start: auto;
-  padding: 1px 6px;
-  border-radius: 5px;
-  background: #345a84;
-  color: #f1f7ff;
-  font-size: .74rem;
-  line-height: 1.4;
-}
 .topic-button {
   min-height: 42px;
   width: 100%;
@@ -584,10 +575,43 @@ hr { border: 0; border-block-start: 1px solid var(--line); margin-block: 16px; }
   display: grid;
   gap: 10px;
   padding: 0;
-  list-style: none;
+}
+.reference-group {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--white);
+}
+.reference-group > summary {
+  padding: 12px 14px;
+  color: var(--navy);
+  cursor: pointer;
+  font-weight: 700;
+}
+.reference-group > summary:hover,
+.reference-group[open] > summary {
+  background: var(--soft);
+  border-radius: 10px;
+}
+.reference-group[open] > summary {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.reference-group-count {
+  float: inline-end;
+  margin-inline-start: 10px;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 500;
+}
+.reference-group-items {
+  display: grid;
+  gap: 7px;
+  padding: 9px;
 }
 .reference-card {
-  display: block;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
   width: 100%;
   min-width: 0;
   padding: 12px 14px;
@@ -599,9 +623,14 @@ hr { border: 0; border-block-start: 1px solid var(--line); margin-block: 16px; }
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-button.reference-card:hover, a.reference-card:hover { border-color: #aac9eb; background: var(--blue-soft); }
-.reference-card :where(h3, strong) { color: var(--navy); font-size: .94rem; }
-.reference-card p, .reference-card small { color: var(--muted); font-size: .87rem; }
+.reference-card:hover { border-color: #aac9eb; background: var(--blue-soft); }
+.reference-card strong { color: var(--navy); font-size: .94rem; line-height: 1.45; }
+.reference-card-kind {
+  flex: 0 0 48px;
+  color: var(--muted);
+  font-size: .77rem;
+  font-weight: 650;
+}
 .reference-section { overflow-wrap: anywhere; line-height: 1.75; }
 .reference-section > * + * { margin-block-start: 10px; }
 .reference-section :where(h2, h3, h4) { color: var(--navy); line-height: 1.45; }
@@ -706,7 +735,6 @@ button.reference-card:hover, a.reference-card:hover { border-color: #aac9eb; bac
 .bubble .answer-heading { font-size: 1rem; margin: 1em 0 .35em; }
 .bubble .answer-heading:first-child { margin-top: 0; }
 .reference-section .reference-kicker { color: var(--blue); font-size: .82rem; font-weight: 700; }
-.reference-card > small { display: block; margin-top: 3px; }
 .reference-toolbar { display: grid; gap: 7px; }
 #reference-count { color: var(--muted); font-size: .79rem; }
 .reference-actions { position: sticky; bottom: 0; }
@@ -778,8 +806,7 @@ button.reference-card:hover, a.reference-card:hover { border-color: #aac9eb; bac
         <button class="new-chat" id="new-chat" type="button"><svg class="icon"><use href="#i-plus"/></svg>새 대화</button>
         <nav class="side-nav" aria-label="교육자료 바로가기">
           <div class="side-caption">교육자료</div>
-          <button class="topic-button" type="button" id="faq-open"><svg class="icon"><use href="#i-book"/></svg><span>교육자료 Q&amp;A</span><span class="item-count" id="faq-total"></span></button>
-          <button class="topic-button" type="button" id="supplement-open"><svg class="icon"><use href="#i-book"/></svg><span>산림녹지과 보완자료</span></button>
+          <button class="topic-button" type="button" id="education-open"><svg class="icon"><use href="#i-book"/></svg><span>교육자료·Q&amp;A</span></button>
           <button class="topic-button" type="button" data-ref="ch3"><svg class="icon"><use href="#i-grid"/></svg><span>방제방식 비교</span></button>
           <button class="topic-button" type="button" data-ref="appendix2"><svg class="icon"><use href="#i-phone"/></svg><span>표준 통화 멘트</span></button>
           <button class="topic-button" type="button" data-ref="ch10"><svg class="icon"><use href="#i-checklist"/></svg><span>동의서·실적 관리</span></button>
@@ -824,11 +851,11 @@ button.reference-card:hover, a.reference-card:hover { border-color: #aac9eb; bac
   </div>
 
   <dialog id="reference-dialog" class="modal reference-modal" aria-labelledby="reference-title">
-    <div class="modal-head"><h2 id="reference-title" tabindex="-1">교육자료</h2><button class="icon-button dialog-close" type="button" aria-label="닫기"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div class="modal-head"><h2 id="reference-title" tabindex="-1">교육자료·Q&amp;A</h2><button class="icon-button dialog-close" type="button" aria-label="닫기"><svg class="icon"><use href="#i-close"/></svg></button></div>
     <div class="modal-body reference-body">
       <div class="reference-toolbar" id="reference-toolbar">
-        <label class="sr-only" for="reference-search">교육자료 검색</label>
-        <input type="search" id="reference-search" placeholder="교육자료 검색" autocomplete="off">
+        <label class="sr-only" for="reference-search">교육자료·Q&amp;A 검색</label>
+        <input type="search" id="reference-search" placeholder="예: 벌채비용, 조림, 동의서" autocomplete="off">
         <div id="reference-count" aria-live="polite"></div>
       </div>
       <div class="reference-list" id="reference-list"></div>
@@ -854,7 +881,22 @@ const messages = $("messages");
 const composer = $("chat-form");
 const referenceSearch = $("reference-search");
 const chat = { turns: [], request: null };
-const bibliography = { list: "all", detail: null };
+const bibliography = { detail: null, scroll: 0, openedTopics: new Set() };
+const referenceTopics = [
+  ["재선충병·방제방식", "가.", ["forest3", "forest4", "forest2", "ch2", "ch3"]],
+  ["벌채·현장 작업", "나.", ["ch4"]],
+  ["보상금·목재대금", "다.", ["forest5"]],
+  ["조림·사후관리", "라.", ["forest6"]],
+  ["동의서·행정절차", "마.", ["forest8", "forest7", "ch10", "appendix4", "appendix5"]],
+  ["직원 업무·전화 응대", null, ["forest9", "ch6", "ch7", "ch9", "appendix2", "appendix3", "appendix1", "overview", "forest1", "ch1", "ch5", "forest10"]]
+].map(([label, faqPrefix, ids]) => ({
+  label,
+  records: [
+    ...ids.map((id) => refs.get(id)),
+    ...[...refs.values()].filter((record) => faqPrefix && record.section?.startsWith(faqPrefix))
+  ]
+}));
+const indexedReferenceIds = new Set(referenceTopics.flatMap((topic) => topic.records.map((record) => record.id)));
 const blankTerms = new Set(["알려줘", "알려주세요", "대해", "어떻게", "무엇", "정리", "설명", "하는지", "하나요", "인가요", "해줘", "주세요", "경우", "이번", "해당", "있나요", "가능한가요", "때문에"]);
 const presets = [
   [/첫\s*(?:통화|전화)|표준\s*(?:멘트|통화)|1\s*분|안내\s*멘트/, ["forest9", "ch6", "appendix2"]],
@@ -1086,7 +1128,7 @@ function addSources(message, ids) {
     button.type = "button";
     button.title = record.label;
     button.setAttribute("aria-label", "근거 보기 " + record.label);
-    button.addEventListener("click", () => openReferences("all", id));
+    button.addEventListener("click", () => openReferences(id));
     row.append(button);
   }
   message.main.append(row);
@@ -1247,15 +1289,32 @@ function renderDoc(text, container, heading) {
 function refCard(record) {
   const button = element("button", "reference-card");
   button.type = "button";
-  button.append(element("strong", "", record.label));
-  if (record.n) button.append(element("small", "", record.section));
-  else if (record.supplement) button.append(element("small", "", record.source));
+  button.dataset.referenceId = record.id;
+  const title = record.question ?? record.label.replace(/^(?:제\d+장|붙임 \d+|산림녹지과 보완자료 \d+)\.\s*/, "");
+  button.append(element("span", "reference-card-kind", record.n ? record.id : "교육자료"), element("strong", "", title));
   button.addEventListener("click", () => {
+    bibliography.scroll = referenceDialog.scrollTop;
     bibliography.detail = record.id;
     drawReferences();
     $("reference-title").focus({ preventScroll: true });
   });
   return button;
+}
+
+function topicGroup({ label, records }) {
+  const group = element("details", "reference-group");
+  group.open = bibliography.openedTopics.has(label);
+  const heading = element("summary", "", label);
+  heading.append(element("span", "reference-group-count", records.length + "건"));
+  const items = element("div", "reference-group-items");
+  items.append(...records.map(refCard));
+  group.append(heading, items);
+  group.addEventListener("toggle", () => {
+    if (!group.isConnected) return;
+    if (group.open) bibliography.openedTopics.add(label);
+    else bibliography.openedTopics.delete(label);
+  });
+  return group;
 }
 
 function drawReferences() {
@@ -1266,25 +1325,17 @@ function drawReferences() {
   referenceDialog.scrollTop = 0;
   toolbar.hidden = Boolean(detail);
   $("reference-back").hidden = !detail;
-  const names = { qa: "교육자료 Q&A", supplement: "산림녹지과 보완자료", all: "참고자료" };
-  $("reference-title").textContent = detail ? "교육자료 근거" : names[bibliography.list];
+  $("reference-title").textContent = detail ? "교육자료 근거" : "교육자료·Q&A";
   if (!detail) {
     const query = referenceSearch.value.trim();
-    let items = [...refs.values()].filter((record) => {
-      if (bibliography.list === "qa") return Boolean(record.n);
-      if (bibliography.list === "supplement") return Boolean(record.supplement);
-      return record.id !== "ch8";
-    });
     if (query) {
-      const eligible = new Set(items.map((r) => r.id));
-      items = rank(query).filter(({ record, score }) => eligible.has(record.id) && score >= 2).map(({ record }) => record);
-    }
-    $("reference-count").textContent = "자료 " + items.length + "건";
-    if (!items.length) list.append(element("p", "reference-empty", "다른 검색어로 찾아보세요."));
-    else {
-      const fragment = document.createDocumentFragment();
-      for (const record of items) fragment.append(refCard(record));
-      list.append(fragment);
+      const results = rank(query).filter(({ record, score }) => indexedReferenceIds.has(record.id) && score >= 2);
+      $("reference-count").textContent = "검색 결과 " + results.length + "건";
+      if (results.length) list.append(...results.map(({ record }) => refCard(record)));
+      else list.append(element("p", "reference-empty", "다른 검색어로 찾아보세요."));
+    } else {
+      $("reference-count").textContent = "전체 " + indexedReferenceIds.size + "건";
+      list.append(...referenceTopics.map(topicGroup));
     }
     return;
   }
@@ -1324,15 +1375,17 @@ function drawReferences() {
   list.append(section);
 }
 
-function openReferences(scope = "all", detail = null) {
-  bibliography.list = scope;
+function openReferences(detail = null) {
   bibliography.detail = detail;
+  bibliography.scroll = 0;
+  bibliography.openedTopics.clear();
+  const selectedTopic = referenceTopics.find((topic) => topic.records.some((record) => record.id === detail));
+  if (selectedTopic) bibliography.openedTopics.add(selectedTopic.label);
   referenceSearch.value = "";
   setNav(false);
   drawReferences();
   referenceDialog.showModal();
-  if (!detail) referenceSearch.focus();
-  else $("reference-title").focus({ preventScroll: true });
+  $("reference-title").focus({ preventScroll: true });
 }
 
 function setNav(open) {
@@ -1347,16 +1400,20 @@ for (const button of document.querySelectorAll(".dialog-close")) {
   button.addEventListener("click", () => button.closest("dialog").close());
 }
 $("references-open").addEventListener("click", () => openReferences());
-$("faq-open").addEventListener("click", () => openReferences("qa"));
-$("supplement-open").addEventListener("click", () => openReferences("supplement"));
+$("education-open").addEventListener("click", () => openReferences());
 $("reference-back").addEventListener("click", () => {
+  const previous = bibliography.detail;
   bibliography.detail = null;
   drawReferences();
-  referenceSearch.focus();
+  const previousCard = $("reference-list").querySelector('[data-reference-id="' + previous + '"]');
+  if (previousCard) {
+    previousCard.focus({ preventScroll: true });
+    referenceDialog.scrollTop = bibliography.scroll;
+  } else referenceSearch.focus();
 });
 referenceSearch.addEventListener("input", drawReferences);
 for (const button of document.querySelectorAll("[data-ref]")) {
-  button.addEventListener("click", () => openReferences("all", button.dataset.ref));
+  button.addEventListener("click", () => openReferences(button.dataset.ref));
 }
 for (const button of document.querySelectorAll("[data-prompt]")) {
   button.addEventListener("click", () => {
@@ -1387,7 +1444,6 @@ window.addEventListener("resize", () => {
 window.addEventListener("pagehide", () => chat.request?.controller.abort("cancelled"));
 
 for (const svg of document.querySelectorAll("svg.icon")) svg.setAttribute("aria-hidden", "true");
-$("faq-total").textContent = String(kb.faqs.length);
 syncSend();
 resizeComposer();
 </script>
