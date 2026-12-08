@@ -1060,7 +1060,11 @@ async function callChat(questionText, job) {
   if (!reply.ok) throw { code: data?.code || "response", status: reply.status };
   if (typeof data?.answer !== "string" || !data.answer.trim()) throw { code: "response" };
   const sources = Array.isArray(data.sources) ? data.sources.filter((id) => refs.has(id)) : [];
-  return { answer: data.answer.trim(), sources: [...new Set(sources)].slice(0, 4) };
+  const answer = data.answer.trim().replace(
+    /^[ \t]*(?:■[ \t]*)?(?:산주[ \t]*안내[ \t]*멘트|AI[ \t]*챗봇[ \t]*답변)[ \t]*[:：]?[ \t]*(?=\r?$)/gm,
+    "■ AI 챗봇 답변"
+  );
+  return { answer, sources: [...new Set(sources)].slice(0, 4) };
 }
 
 function explain(error) {
@@ -1108,7 +1112,7 @@ function makeMessage(type, initialText) {
 function setAnswer(bubble, answer) {
   const fragment = document.createDocumentFragment();
   for (const block of answer.split(/(?=^■\s)/m)) {
-    const match = /^■\s*(산주 안내 멘트|추가 설명|직원 참고사항|담당부서 확인사항)[ \t]*\n/.exec(block);
+    const match = /^■\s*(AI 챗봇 답변|추가 설명|직원 참고사항|담당부서 확인사항)[ \t]*\r?\n/.exec(block);
     if (match) fragment.append(element("h3", "answer-heading", match[1]));
     const body = match ? block.slice(match[0].length) : block;
     for (const paragraph of body.trim().split(/\n{2,}/).filter(Boolean)) {
