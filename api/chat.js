@@ -254,7 +254,8 @@ function openAiError(status, providerCode) {
   if (providerCode === "model_not_found" || status === 404) return requestError("model_not_found", 502);
   if (providerCode === "invalid_api_key" || status === 401) return requestError("invalid_api_key", 502);
   if (status === 403) return requestError("permission_denied", 502);
-  return requestError("response", 502);
+  if (status >= 400 && status < 500) return requestError("model_request_rejected", 502);
+  return requestError("provider_unavailable", 502);
 }
 
 function parseModelAnswer(data, sourceIds) {
@@ -312,7 +313,7 @@ async function runModel(key, conversation, sources, signal) {
     data = await response.json();
   } catch {
     if (signal.aborted) throw requestError("timeout", 504);
-    if (!response) throw requestError("connection", 502);
+    if (!response) throw requestError("provider_connection", 502);
     throw openAiError(response.status);
   }
   if (!response.ok || data?.error) throw openAiError(response.status, data?.error?.code);
